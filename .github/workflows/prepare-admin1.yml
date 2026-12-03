@@ -2,6 +2,13 @@ name: Prepare Global Admin Divisions CSV
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/prepare-admin1.yml
+      - scripts/prepare_admin1.py
+      - ne_10m_admin_1_states_provinces.zip
 
 permissions:
   contents: read
