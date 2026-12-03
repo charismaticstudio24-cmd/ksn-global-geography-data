@@ -1,0 +1,32 @@
+name: Prepare Global Admin Divisions CSV
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out geography data repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install shapefile reader
+        run: pip install pyshp
+
+      - name: Extract ZIP and create CSV
+        run: python scripts/prepare_admin1.py
+
+      - name: Upload prepared CSV
+        uses: actions/upload-artifact@v4
+        with:
+          name: natural-earth-admin1-csv
+          path: natural_earth_admin1.csv
+          if-no-files-found: error
